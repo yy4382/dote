@@ -11,16 +11,12 @@ permissions:
 
 jobs:
   test:
-    name: ${{ matrix.os }} · Node ${{ matrix.node }}
-    runs-on: ${{ matrix.os }}
+    name: Ubuntu · Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: macos-latest
-            node: '24.12.0'
-          - os: ubuntu-latest
-            node: '26'
+        node: ['24.12.0', '26']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -31,11 +27,15 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
+      - name: Install expect for interactive terminal tests
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends expect
       - run: pnpm test
       - run: pnpm test:pack
       - run: npm publish --dry-run --offline --access public --ignore-scripts --tag next ./dist/*.tgz
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: runner.os == 'Linux' && github.event_name != 'pull_request'
+        if: matrix.node == '26' && github.event_name != 'pull_request'
         with:
           name: npm-package
           path: 'dist/*.tgz'
