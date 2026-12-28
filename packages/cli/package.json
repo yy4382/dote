@@ -1,6 +1,6 @@
 {
   "name": "@yunfi/dote",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Manage machine-specific files, tools and builds with TypeScript and a single plan.",
   "repository": {
     "type": "git",
