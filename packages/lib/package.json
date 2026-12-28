@@ -1,0 +1,30 @@
+{
+  "name": "@dote/lib",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./build/index.d.ts",
+      "default": "./build/index.js"
+    }
+  },
+  "dependencies": {
+    "@dote/core": "workspace:*",
+    "diff": "^8.0.3",
+    "jsonc-parser": "^3.3.1",
+    "nunjucks": "^3.2.4",
+    "semver": "^7.7.0",
+    "smol-toml": "^1.4.2",
+    "toml-eslint-parser": "^0.9.3",
+    "yaml": "^2.8.1",
+    "write-file-atomic": "^7.0.0",
+    "which": "^6.0.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/nunjucks": "^3.2.6",
+    "@types/semver": "^7.7.0",
+    "@types/write-file-atomic": "^4.0.3",
+    "@types/which": "^3.0.4"
+  }
+}

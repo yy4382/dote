@@ -1,0 +1,28 @@
+{
+  "name": "dote-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "scripts": {
+    "build": "tsc -b && node scripts/build.mjs",
+    "typecheck": "tsc -b",
+    "dote": "node packages/cli/dist/bin.js",
+    "demo": "pnpm build && node scripts/demo.mjs",
+    "bundle": "pnpm build && npm pack ./dist --ignore-scripts",
+    "test": "pnpm build && node --test tests/*.test.mjs",
+    "test:pack": "pnpm build && node scripts/test-pack.mjs",
+    "format": "prettier --write packages/*/src scripts tests examples",
+    "format:check": "prettier --check packages/*/src scripts tests examples"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "esbuild": "^0.27.0",
+    "prettier": "^3.6.2",
+    "typescript": "5.9.3",
+    "rollup": "^4.50.0",
+    "rollup-plugin-dts": "^6.2.3"
+  }
+}

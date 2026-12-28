@@ -1,0 +1,7 @@
+node_modules/
+/local/
+build/
+dist/
+*.tsbuildinfo
+*.tgz
+.DS_Store

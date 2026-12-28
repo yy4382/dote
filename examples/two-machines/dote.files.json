@@ -1,0 +1,9 @@
+[
+	{ "target": "~/.inputrc", "source": "managed/home/.inputrc" },
+	{
+		"target": "~/.ssh/config",
+		"source": "managed/home/.ssh/config",
+		"machines": ["mbp"],
+		"mode": "0600"
+	}
+]

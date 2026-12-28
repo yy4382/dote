@@ -1,0 +1,6 @@
+alias gs='git status --short'
+{% if machine == "mbp" -%}
+export EDITOR=vim
+{% else -%}
+export EDITOR=nvim
+{% endif -%}

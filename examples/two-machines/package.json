@@ -1,0 +1,7 @@
+{
+	"private": true,
+	"type": "module",
+	"devDependencies": {
+		"@yunfi/dote": "0.2.0"
+	}
+}

@@ -1,0 +1,41 @@
+{
+  "name": "@yunfi/dote",
+  "version": "0.2.0",
+  "description": "Manage machine-specific files, tools and builds with TypeScript and a single plan.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yy4382/dote.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "bin": {
+    "dote": "./dist/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./tsconfig.json": "./tsconfig.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "tsconfig.json"
+  ],
+  "devDependencies": {
+    "@dote/core": "workspace:*",
+    "@dote/lib": "workspace:*",
+    "@types/semver": "^7.7.0",
+    "semver": "^7.7.0",
+    "smol-toml": "^1.4.2",
+    "commander": "^14.0.0",
+    "@inquirer/checkbox": "^5.0.0",
+    "@inquirer/confirm": "^6.0.0",
+    "proper-lockfile": "^4.1.2",
+    "@types/proper-lockfile": "^4.1.4",
+    "zod": "^4.1.0"
+  }
+}

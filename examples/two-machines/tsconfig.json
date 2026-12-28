@@ -1,0 +1,3 @@
+{
+	"extends": "@yunfi/dote/tsconfig.json"
+}
